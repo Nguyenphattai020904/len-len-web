@@ -1,0 +1,45 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#ffcb30;display:flex;flex-wrap:wrap;gap:8px}canvas{max-height:260px;max-width:420px}</style>
+<script type="module">
+// Vẽ mọi hình tĩnh của trang bằng chính thợ vẽ trên trang. ve/xuat.mjs mở trang này rồi cất từng hình vào src/anh.
+import * as M from "../src/len/mon.mjs";
+import { bong } from "../src/len/bong.mjs";
+import { KHUNG, xepBo, xepChau, xepKhoa, xepNo } from "../src/len/bo.mjs";
+import { mauLen, taoTho, xoay } from "../src/len/tho.js";
+import { veCanh, vuaKhung } from "../src/len/ve-canh.js";
+import { LEN, LOAI } from "../src/tiem.mjs";
+const tho = taoTho(), hinh = window.hinh = {};
+const hex = (id) => LEN.find((x) => x.id === id).hex;
+const cat = (ten, q = 0.86, cat = null) => {
+  const c = document.createElement("canvas"); tho.chep(c);
+  let d = c;
+  if (cat) { d = document.createElement("canvas"); [d.width, d.height] = cat.slice(2); d.getContext("2d").drawImage(c, -cat[0], -cat[1]); }
+  d.title = ten; document.body.append(d);
+  hinh[ten] = d.toDataURL("image/webp", q);
+};
+const ve = (ten, w, h, g, o, mau, q) => { tho.co(w, h); tho.ve(tho.nap(g), { nhin: xoay(), ...o, mau: [0, 1, 2, 3].map((i) => mauLen(mau[i] ?? mau[0])) }); if (ten) cat(ten, q); };
+
+ve("chu-hieu", 460, 180, M.chuHieu(), { tl: 48, x: 24, y: 150 }, [hex("man"), hex("ca")], 0.92);
+const banh = M.cuonLen();
+for (const l of LEN) ve("cuon-" + l.id, 112, 112, banh, { tl: 15.8, x: 55, y: 54 }, [l.hex], 0.8);
+for (const l of LOAI) {
+  const b = bong(l.id), mau = l.len.map(hex);
+  { const v = vuaKhung(b, 1000, 1000), k = b.khung, tl = 660 / (k[3] - k[2]); void v; const [w, h] = [k[1] - k[0], k[3] - k[2]].map((x) => Math.round(((x + 0.8) * tl) / 0.92)); tho.co(w, h); tho.ve(tho.nap(b.mau), { nhin: xoay(), ...vuaKhung(b, w, h), mau: [...mau, "#f8f5ee"].map(mauLen) }); if (l.id === "cuc") cat("bong-cuc", 0.8); }
+  { // chỉ phần bông, cho hàng chọn loại
+    const w = 184, [tl, y] = { cuc: [9.6, 92], huong_duong: [7.7, 92], mai: [15.4, 92], hong: [15.6, 92], tulip: [21, 172], oai_huong: [14.2, 180] }[l.id];
+    tho.co(w, w); tho.ve(tho.nap(b.mau), { nhin: xoay(), tl, x: 92, y, toi: b.mauLa, mau: [...mau, "#f8f5ee"].map(mauLen) }); cat("loai-" + l.id.replace("_", "-"), 0.85);
+  }
+}
+const cuc = LOAI[0].len.map(hex), to = 0.62;
+for (const [ten, ds] of [...[1, 3, 5, 9].map((n) => ["bo-" + n, xepBo("cuc", n)]), ["chau", xepChau("cuc")], ["khoa", xepKhoa("cuc")]]) {
+  tho.co(Math.round(KHUNG[0] * to), Math.round(KHUNG[1] * to)); veCanh(tho, ds, cuc, to); cat("mon-" + ten, 0.84);
+}
+// viền vỏ sò: vẽ ba nhịp, cắt lấy nhịp giữa thì nối liền được
+const vien = (ten, tl, a, b) => { const w = M.VO_SO * tl, g = M.vienVoSo(5); ve(null, w * 5, Math.round(3.7 * tl), g, { tl, x: 0, y: Math.round(1.05 * tl) }, [a, b]); cat(ten, 0.88, [w * 2, Math.round(0.3 * tl), w, Math.round(3.4 * tl)]); };
+vien("vien-trang", 26, hex("man"), hex("gon"));
+vien("vien-vang", 26, hex("gac"), hex("nghe"));
+vien("vien-hong", 26, hex("ca"), hex("keo"));
+vien("vien-tim", 26, hex("nghe"), hex("ca"));
+{ const [t, g, tl] = [6, 3, 18], canh = (t + 2 * (g * 2) / Math.PI) * 0.82, w = Math.round((canh + 1.2) * tl); 
+  for (const [ten, m] of [["tim", "#3b2c78"], ["man", hex("man")], ["gon", hex("gon")]]) ve("khung-" + ten, w, w, M.khungBinh(t, g), { tl, x: w / 2, y: w / 2 }, [m], 0.9); window.khungCo = { w, goc: ((g * 2) / Math.PI * 0.82 + 0.6) * tl }; }
+window.xong = 1;
+</script>

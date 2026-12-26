@@ -1,0 +1,105 @@
+---
+// Màn đầu và cũng là điểm nhấn: móc thử một bông. Máy chủ vẽ sẵn bông đầu và sơ đồ của nó, scripts/moc.js lo phần còn lại.
+import bongCuc from "../anh/bong-cuc.webp";
+import { MUI } from "../len/mui.mjs";
+import { bong } from "../len/bong.mjs";
+import { soDo, vienKhung } from "../len/so-do.mjs";
+import { GOI, LEN, LOAI, TIEM } from "../tiem.mjs";
+import { gio, motBong, soDt, tien } from "../tinh.mjs";
+import { chuGiai } from "../ve-ky-hieu.mjs";
+
+const hinhLoai = import.meta.glob("../anh/loai-*.webp", { eager: true, import: "default" });
+const hinhCuon = import.meta.glob("../anh/cuon-*.webp", { eager: true, import: "default" });
+const l = LOAI[0];
+const b = bong(l.id);
+const m = motBong(l.id);
+const reNhat = Math.min(...LOAI.map((x) => x.gia));
+const phut = LOAI.map((x) => motBong(x.id).phut);
+---
+
+<section class="san" id="moc" aria-labelledby="ten-trang">
+  <div class="chao">
+    <h1 id="ten-trang">Hoa len, hai chị em móc từng mũi một</h1>
+    <p>Tụi mình móc tại nhà ở Mỏ Cày, Bến Tre. Nhụy, cánh, lá bạn đổi màu riêng được. Tặng lén thì tiệm gói kín.</p>
+    <dl class="nhanh">
+      <div><dt>Một bông</dt><dd>từ {tien(reNhat)}</dd></div>
+      <div><dt>Bó 5 bông</dt><dd>từ {tien(reNhat * 5 + GOI[2].tien)}</dd></div>
+      <div><dt>Móc mỗi bông</dt><dd>{Math.min(...phut)} tới {Math.max(...phut)} phút</dd></div>
+    </dl>
+    <p class="hang-nut">
+      <a class="nut" href={`tel:${TIEM.sdt}`}>Gọi {soDt(TIEM.sdt)}</a>
+      <a class="nut-phu" href="#kip">Có kịp không?</a>
+    </p>
+  </div>
+
+  <div class="ban" data-ban>
+    <img src={bongCuc.src} width={bongCuc.width} height={bongCuc.height} alt="Bông cúc móc bằng len trắng, nhụy vàng, lá xanh" data-tinh />
+    <canvas data-khung role="img" aria-label="Bông đang móc" hidden></canvas>
+    <svg class="kim" data-kim viewBox="0 0 60 260" aria-hidden="true" hidden>
+      <defs>
+        <linearGradient id="kim-bac"><stop offset="0" stop-color="#8d93a8" /><stop offset=".35" stop-color="#f4f6fb" /><stop offset=".6" stop-color="#c3c8d6" /><stop offset="1" stop-color="#757b91" /></linearGradient>
+        <linearGradient id="kim-can"><stop offset="0" stop-color="#8f1546" /><stop offset=".35" stop-color="#ff7fab" /><stop offset=".6" stop-color="#e3437c" /><stop offset="1" stop-color="#7d1140" /></linearGradient>
+      </defs>
+      <path fill="url(#kim-bac)" d="M25.5 122V31q0-4 2.5-6.5l-3.5-7Q22.5 5 30 2.5 37.5 1 38 10l-.5 9q-.6 5-5.5 4.5l2.5 7.5v91z" />
+      <path fill="#5d637a" d="M37.5 12.5q-5.5 1.5-9.5 6l1.8 4q3.2-3.5 7.5-4z" opacity=".75" />
+      <path fill="url(#kim-can)" d="M21 126q0-8 9-8t9 8l2.5 56q.5 34-3.5 62-2 14-8 14t-8-14q-4-28-3.5-62z" />
+      <path fill="#7d1140" opacity=".3" d="M20.8 136h18.400l.3 5H20.5zM20.3 147h19.400l.2 4H20.100z" />
+      <path fill="#fff" opacity=".35" d="M25.5 158q-1.5 40 2.5 84-6-30-4.5-84z" />
+    </svg>
+  </div>
+
+  <div class="thanh" data-can-js role="group" aria-label="Móc tới vòng mấy">
+    <p class="thanh-loi"><b data-vong>Móc xong</b> <span data-mui>kéo dây bên dưới để coi từng vòng</span></p>
+    <div class="keo" data-keo-o>
+      <canvas data-day-binh aria-hidden="true"></canvas>
+      <input type="range" min="0" max="1000" value="1000" step="1" aria-label="Móc tới vòng mấy" data-keo autocomplete="off" />
+      <div class="moc-vong" data-moc-vong></div>
+    </div>
+    <div class="thanh-nut">
+      <button type="button" data-lui aria-label="Tháo một vòng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 8 12l6.5 7" /></svg></button>
+      <button type="button" data-chay><svg viewBox="0 0 24 24" aria-hidden="true"><path data-hinh-chay d="M8 5.5v13l10-6.5z" /></svg><span data-chay-chu>Móc lại</span></button>
+      <button type="button" data-toi aria-label="Móc thêm một vòng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5 16 12l-6.5 7" /></svg></button>
+    </div>
+  </div>
+
+  <form class="ke" data-ke data-can-js aria-label="Chọn bông và len">
+    <fieldset class="ke-loai">
+      <legend>Móc bông gì</legend>
+      <div class="hang-loai">
+        {LOAI.map((x, i) => (
+          <label><input type="radio" name="loai" value={x.id} checked={!i} autocomplete="off" />
+            <span class="o"><img src={hinhLoai[`../anh/loai-${x.id.replace("_", "-")}.webp`].src} width="92" height="92" alt="" /><span>{x.ten}</span></span></label>
+        ))}
+      </div>
+    </fieldset>
+    <div class="ke-len">
+      <fieldset class="phan">
+        <legend>Đổi len cho</legend>
+        {l.phan.map((p, i) => <label><input type="radio" name="phan" value={i} checked={i === 1} autocomplete="off" /><span class="o"><i class="cham" data-cham={i}></i><span data-phan={i}>{p}</span></span></label>)}
+      </fieldset>
+      <fieldset class="cuon">
+        <legend><span class="an">Cuộn len.</span> <output data-ten-len>Gòn, trắng</output></legend>
+        <div class="hang-cuon">
+          {LEN.map((x) => <label title={`${x.ten}, ${x.ta}`}><input type="radio" name="cuon" value={x.id} checked={x.id === l.len[1]} autocomplete="off" /><span class="o" data-cuon-len={x.id}><img src={hinhCuon[`../anh/cuon-${x.id}.webp`].src} width="56" height="56" alt="" /><span class="an">{x.ten}, {x.ta}</span></span></label>)}
+        </div>
+      </fieldset>
+    </div>
+  </form>
+  <div class="to-so-do" data-can-js>
+    <div class="so-do" data-so-do-o>
+      <svg viewBox={vienKhung(b).join(" ")} role="img" aria-label={`Sơ đồ móc ${l.goi}, ${m.mui} mũi`} data-so-do set:html={soDo(l.id)} />
+    </div>
+    <div class="so-do-loi">
+      <h2><span>Sơ đồ</span> <span data-ten-loai>{l.goi}</span></h2>
+      <p data-loi-loai>{l.loi}</p>
+      <p class="mot-bong"><b data-so-mui>{m.mui} mũi</b>, chừng <b data-phut-bong>{gio(m.phut)}</b>, <b data-gia-bong>{tien(l.gia)}</b> một bông</p>
+      <ul class="chu-giai" data-chu-giai aria-label="Ký hiệu và số mũi">
+        {Object.entries(MUI).map(([k, x]) => <li data-k={k} hidden={!m.dem[k]}><Fragment set:html={chuGiai(k)} /><span>{x.ten}</span> <b data-dem={k}>{m.dem[k] ?? 0}</b></li>)}
+      </ul>
+    </div>
+  </div>
+
+  <noscript><p class="tat">Muốn coi móc từng mũi và đổi màu len thì bật JavaScript. Còn không, bạn cứ gọi <a href={`tel:${TIEM.sdt}`}>{soDt(TIEM.sdt)}</a> rồi tả màu, tiệm gửi hình qua Zalo.</p></noscript>
+  <svg class="day" data-day aria-hidden="true" hidden><path class="soi-bong" /><path class="soi" /><path class="soi-xoan" /></svg>
+</section>
+<div class="vien vien-trang vien-san" aria-hidden="true"></div>

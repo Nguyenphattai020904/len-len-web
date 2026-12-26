@@ -1,0 +1,62 @@
+---
+// Có kịp không: số bông, ngày tặng, chỗ nhận. scripts/kip.js tính và vẽ tờ lịch.
+import { DANG_DO, GIAO, LOAI, THO, TOI_DA } from "../tiem.mjs";
+import { PHUT_NGAY } from "../lich.mjs";
+import { gio, motBong } from "../tinh.mjs";
+---
+
+<section class="kip" id="kip" aria-labelledby="kip-ten">
+  <div class="kip-dau">
+    <h2 id="kip-ten">Có kịp ngày tặng không?</h2>
+    <p>Hoa len không có sẵn để lấy liền. Hai chị em cộng lại mỗi ngày móc được chừng {gio(PHUT_NGAY)}, nên đặt sớm vài bữa là chắc nhất.</p>
+  </div>
+
+  <form class="kip-chon" data-kip data-can-js novalidate aria-label="Tính ngày xong">
+    <div class="dem">
+      <label for="k-so">Mấy <span data-don-vi>bông cúc</span></label>
+      <div class="dem-o">
+        <button type="button" data-bot aria-label="Bớt một"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /></svg></button>
+        <input id="k-so" name="so" type="number" inputmode="numeric" min="1" max={TOI_DA} value="5" autocomplete="off" />
+        <button type="button" data-them aria-label="Thêm một"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14" /></svg></button>
+      </div>
+      <p class="doi-loai"><a href="#moc">Đổi loại bông</a></p>
+    </div>
+    <div class="ngay">
+      <label for="k-can">Tặng ngày nào</label>
+      <input id="k-can" name="can" type="date" autocomplete="off" aria-describedby="k-loi" />
+      <div class="dip" data-dip role="group" aria-label="Ngày hay tặng"></div>
+    </div>
+    <fieldset class="nhan">
+      <legend>Nhận bông</legend>
+      {GIAO.map((g) => <label><input type="radio" name="giao" value={g.id} checked={g.id === "gan"} autocomplete="off" /><span class="o">{g.ten} <small>{g.ngay ? `thêm ${g.ngay} ngày` : "tối hôm móc xong"}</small></span></label>)}
+    </fieldset>
+  </form>
+
+  <div class="kip-ket" data-can-js>
+    <div class="phan-quyet" data-ket="chua_chon" id="k-loi" aria-live="polite">
+      <p class="to" data-to></p>
+      <p data-cau></p>
+      <div class="cuu" data-cuu></div>
+    </div>
+    <div class="lich" data-lich>
+      <div class="lich-thu" aria-hidden="true">{["T2", "T3", "T4", "T5", "T6", "T7", "CN"].map((t) => <span>{t}</span>)}</div>
+      <ol class="lich-o" data-lich-o></ol>
+      <ul class="lich-chu" aria-hidden="true">
+        <li><i class="o-len cua-ban"></i>móc đơn của bạn</li>
+        <li><i class="o-len don-truoc"></i>móc đơn khách trước</li>
+        <li><i class="cho-tang"></i>ngày tặng</li>
+      </ul>
+    </div>
+  </div>
+
+  <details class="tinh-sao" data-tinh-sao open>
+    <summary>Tính ra sao</summary>
+    <dl data-tinh-dong data-can-js></dl>
+    <ul>
+      <li>Hai chị em móc: {THO.map(([ten, p]) => `${ten} ${gio(p)}`).join(", ")} một ngày. Chủ nhật nghỉ, Tết nghỉ từ 4 tới 10/2.</li>
+      <li>Đơn khách trước còn chừng {gio(DANG_DO)}, tiệm sửa số này mỗi sáng. Đơn mới bắt đầu từ ngày mai.</li>
+      <li class="chi-tat">Một bông mất chừng: {LOAI.map((l) => `${l.ten.toLowerCase()} ${gio(motBong(l.id).phut)}`).join(", ")}.</li>
+    </ul>
+  </details>
+</section>
+<div class="vien vien-hong vien-kip" aria-hidden="true"></div>

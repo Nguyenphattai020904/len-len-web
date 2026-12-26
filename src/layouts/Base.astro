@@ -1,0 +1,54 @@
+---
+import to from "../fonts/grandstander-latin.woff2?url";
+import toVi from "../fonts/grandstander-vietnamese.woff2?url";
+import chu from "../fonts/baloo-2-latin.woff2?url";
+import chuVi from "../fonts/baloo-2-vietnamese.woff2?url";
+import hieu from "../anh/chu-hieu.webp?url";
+import ChuyenDong from "../components/ChuyenDong.astro";
+import { TIEM } from "../tiem.mjs";
+import { soDt } from "../tinh.mjs";
+import "../styles.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#261b52" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:image" content={new URL("/chia-se.jpg", Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline src="/chuyen-dong.js"></script>
+    {[to, toVi, chu, chuVi].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+  </head>
+  <body>
+    <aside class="mau" aria-label="Về bản mẫu này">
+      <p>Bản mẫu do <a href="https://nguyenphattai.id.vn/">Nguyễn Phát Tài</a> làm, không bán hoa thật.</p>
+      <ChuyenDong />
+    </aside>
+    <slot />
+    <footer class="chan">
+      <div class="vien vien-vang" aria-hidden="true"></div>
+      <img src={hieu} width="230" height="90" alt="Len Lén" loading="lazy" />
+      <div>
+        <p>{TIEM.dia_chi}. Gọi <a href={`tel:${TIEM.sdt}`}>{soDt(TIEM.sdt)}</a></p>
+        <p>Len Lén là tiệm giả định. Địa chỉ, số điện thoại, giá, giờ móc và số đơn đang chờ đều là dữ liệu mẫu. Tin bạn soạn ở đây không gửi đi đâu.</p>
+      </div>
+      <p><a href="https://nguyenphattai.id.vn/dich-vu/">Làm trang như thế này</a></p>
+    </footer>
+  </body>
+</html>

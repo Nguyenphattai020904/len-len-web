@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#ffcb30;display:flex;flex-wrap:wrap}canvas{width:300px}</style>
+<script type="module">
+import { xepBo, xepChau, xepKhoa, KHUNG } from "../src/len/bo.mjs";
+import { taoTho, mauLen } from "../src/len/tho.js";
+const g=new URLSearchParams(location.search).get("l")??"cuc", M={cuc:["#f7a30a","#f8f5ee","#4a9a48"],hong:["#7f1a38","#cf2233","#4a9a48"],tulip:["#ffe58c","#e3437c","#4a9a48"],oai_huong:["#c4a7ee","#7d52c7","#4a9a48"],mai:["#ee5a24","#f7a30a","#4a9a48"],huong_duong:["#6b4129","#f7a30a","#4a9a48"]};
+const tho=taoTho(), kho=new Map();
+for (const ds of [...[1,3,5,9].map(n=>xepBo(g,n)),xepBo(g,12),xepBo(g,7),xepChau(g),xepKhoa(g)]) {
+  tho.co(...KHUNG);
+  for (const m of ds) { if(!kho.has(m.khoa)) kho.set(m.khoa,tho.nap(m.mau)); tho.lenTren();
+    const bon=[...M[g],"#f8f5ee"].map(mauLen), mau=(m.doiNhom?[0,1,2,3].map(i=>bon[m.doiNhom[i]??m.doiNhom[0]]):bon);
+    let {x,y}=m; if(m.tam){const n=m.nhin;x-=(n[0]*m.tam[0]+n[4]*m.tam[1])*m.tl;y+=(n[1]*m.tam[0]+n[5]*m.tam[1])*m.tl}
+    tho.ve(kho.get(m.khoa),{...m,x,y,mau}); }
+  const c=document.createElement("canvas"); tho.chep(c); document.body.append(c);
+}
+window.xong=1;
+</script>

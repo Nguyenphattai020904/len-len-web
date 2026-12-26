@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#ffcb30}canvas{display:block}</style><canvas id="c"></canvas>
+<script type="module">
+import { MUI, sinhMui } from "../src/len/mui.mjs";
+import { taoTho, xoay, mauLen } from "../src/len/tho.js";
+const c = document.getElementById("c"), W = c.width = innerWidth*devicePixelRatio, H = c.height = innerHeight*devicePixelRatio;
+const tho = taoTho(); tho.co(W,H);
+const n=[0,0,1];
+const hang=(k,so,x0,y0,w=1)=>Array.from({length:so},(_,i)=>k==="binh"
+  ? {k,b:[x0+i*.82,y0,0],t:[x0+i*.82+.82,y0,0],sb:[0,-1,0],st:[0,-1,0],n}
+  : {k,b:[x0+i*w,y0,0],t:[x0+i*w,y0+MUI[k].cao,0],sb:[w,0,0],st:[w,0,0],n});
+const T=+(new URLSearchParams(location.search).get("t")??90);
+const ve=(ds,x,y,mau,tl=T)=>{const r=[];sinhMui(r,ds,0);const h=tho.nap(r);tho.ve(h,{nhin:xoay(),tl,x,y,mau:[mau,mau,mau,mau].map(mauLen)});return r};
+ve(hang("don",1,0,0),90,150,"#e8483f",150);
+ve(hang("kep",1,0,0),300,340,"#e8483f",150);
+ve(hang("binh",3,0,0),440,90,"#e8483f",120);
+ve(hang("nua",1,0,0),520,340,"#e8483f",130);
+ve(hang("doi_kep",1,0,0),700,440,"#e8483f",150);
+ve([...hang("doi",3,0,0)],860,120,"#e8483f",110);
+let r=[]; for(let j=0;j<3;j++) sinhMui(r,hang("don",7,0,j*.84).map(m=>({...m,b:[...m.b.slice(0,2),j*.0],t:[...m.t.slice(0,2),0]})),0);
+tho.ve(tho.nap(r),{nhin:xoay(),tl:60,x:60,y:640,mau:Array(4).fill(mauLen("#f7f4ee"))});
+r=[]; sinhMui(r,hang("don",7,0,0),0); sinhMui(r,hang("kep",7,0,.84),0);
+tho.ve(tho.nap(r),{nhin:xoay(),tl:60,x:560,y:700,mau:Array(4).fill(mauLen("#2b2440"))});
+r=[]; sinhMui(r,hang("kep",6,0,0),0);
+tho.ve(tho.nap(r),{nhin:xoay(),tl:24,x:60,y:760,mau:Array(4).fill(mauLen("#ffc21f"))});
+tho.ve(tho.nap(r),{nhin:xoay(),tl:12,x:260,y:760,mau:Array(4).fill(mauLen("#ef7fa5"))});
+c.getContext("2d").drawImage(tho.canvas,0,0); window.xong=1;
+</script>

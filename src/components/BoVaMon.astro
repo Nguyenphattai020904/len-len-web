@@ -1,0 +1,58 @@
+---
+// Bó, chậu, móc khóa. Hình lớn vẽ theo loại và màu len đang chọn ở trên; tắt JavaScript thì có sáu hình sẵn.
+import { LOAI, MON } from "../tiem.mjs";
+import { gio, tien, tinh } from "../tinh.mjs";
+
+const hinh = import.meta.glob("../anh/mon-*.webp", { eager: true, import: "default" });
+const id = LOAI[0].id;
+const DS = [["bo", 1], ["bo", 3], ["bo", 5], ["bo", 9], ["chau", 1], ["khoa", 1]].map(([mon, so]) => ({ mon, so, t: tinh({ loai: id, mon, so }), ten: mon === "bo" ? (so === 1 ? "1 bông gói lẻ" : `Bó ${so} bông`) : MON.find((x) => x.id === mon).ten, loi: MON.find((x) => x.id === mon).loi }));
+---
+
+<section class="bo" id="bo" aria-labelledby="bo-ten">
+  <h2 id="bo-ten">Lấy một bông hay cả bó</h2>
+  <div class="bo-hinh" data-bo-hinh data-mon="bo" data-can-js>
+    <svg class="giay giay-sau" viewBox="0 0 520 600" aria-hidden="true">
+      <path class="g1" d="M260 470 62 250l38-88 62 22 40-74 58 34 62-36 38 72 66-14 32 86z" />
+      <path class="g2" d="M260 470 100 162l62 22 40-74z" />
+      <path class="g3" d="M260 470 322 108l38 72 66-14z" />
+      <path class="g4" d="M260 470 202 110l58 34 62-36z" />
+      <path class="lua" d="M260 470 84 262l30-64 52 16 34-58 58 28 58-26 36 60 54-12 24 62z" />
+      <path class="lua-nep" d="M260 470 166 214M260 470 258 184M260 470 352 218" />
+    </svg>
+    <canvas data-bo-khung role="img" aria-label="Bó đang chọn"></canvas>
+    <svg class="giay giay-truoc" viewBox="0 0 520 600" aria-hidden="true">
+      <path class="g5" d="M236 452 96 330q-22-24-34-80l70 34 128 176z" />
+      <path class="g6" d="M284 452 420 336q24-26 38-86l-74 36-124 174z" />
+      <path class="g7" d="M260 462 132 284q50 44 128 52 78-8 124-50z" />
+      <path class="g8" d="M260 462 132 284q50 44 128 52z" />
+      <path class="g5" d="M238 456 176 584l46-14 38 22 42-24 44 16-62-128z" />
+      <path class="gap" d="M62 250l70 34q50 44 128 52 78-8 124-50l74-36" />
+      <path class="g8" d="M238 456 176 584l46-14 26-114zM284 456l18 112 44 16z" />
+    </svg>
+    <canvas class="no" data-bo-no aria-hidden="true"></canvas>
+    <svg class="khoen" viewBox="0 0 520 600" aria-hidden="true"><circle cx="262" cy="92" r="40" /><circle class="s" cx="262" cy="92" r="40" /></svg>
+  </div>
+  <div class="bo-chon">
+    <p class="bo-dang"><span data-can-js>Đang vẽ <b data-bo-ta>5 bông cúc</b>, đúng len bạn chọn ở trên. </span>Giá đã có giấy, nơ và công gói.</p>
+    <form data-bo-chon aria-label="Chọn món">
+      <ul class="bang">
+        {DS.map(({ mon, so, t, ten, loi }) => (
+          <li data-mon={mon} data-so={so}>
+            <label>
+              <input type="radio" name="mon" value={`${mon}-${so}`} checked={mon === "bo" && so === 5} autocomplete="off" />
+              <span class="o">
+                <img src={hinh[`../anh/mon-${mon === "bo" ? "bo-" + so : mon}.webp`].src} width="322" height="372" alt="" loading="lazy" />
+                <span class="bang-ten">{ten}{loi && <small>{loi}</small>}</span>
+                <span class="bang-gio" data-gio>{gio(t.phut)}</span>
+                <b data-gia>{tien(t.gia)}</b>
+              </span>
+            </label>
+          </li>
+        ))}
+      </ul>
+    </form>
+    <p class="nho">Giờ bên cạnh là giờ ngồi móc. Bó số khác, tới 60 bông<span data-can-js>, thì <a href="#kip">bấm số bông ở phần tính ngày</a></span><noscript>, thì gọi tiệm</noscript>.</p>
+    <p class="hang-nut" data-can-js><a class="nut" href="#dat"><span>Đặt <span data-bo-nut>bó 5 bông</span></span></a></p>
+  </div>
+</section>
+<div class="vien vien-tim vien-bo" aria-hidden="true"></div>

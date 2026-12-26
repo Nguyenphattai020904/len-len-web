@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#fff;display:grid;grid-template-columns:repeat(3,1fr)}svg{width:100%;height:480px}.net{fill:none;stroke:#241a4d;stroke-width:.11;stroke-linecap:round}.dac{fill:#241a4d}.tam{fill:none;stroke:#241a4d;stroke-width:.1}[data-cuon="1"] .net{stroke:#c21e5a}[data-cuon="2"] .net{stroke:#2f7a35}</style>
+<script type="module">
+import { bong, LOAI } from "../src/len/bong.mjs"; import { soDo, vienKhung } from "../src/len/so-do.mjs";
+document.body.innerHTML=LOAI.map(id=>`<svg viewBox="${vienKhung(bong(id)).join(" ")}">${soDo(id)}</svg>`).join(""); window.xong=1;
+</script>

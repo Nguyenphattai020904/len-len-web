@@ -1,0 +1,74 @@
+---
+// Đặt: chọn tới đâu tin nhắn bên cạnh đổi tới đó. Không gửi đi đâu.
+import { LOAI, TIEM } from "../tiem.mjs";
+import { soDt, tien, tinh, tinNhan } from "../tinh.mjs";
+
+const don = { loai: LOAI[0].id, len: LOAI[0].len, mon: "bo", so: 5, giao: "gan", can: "" };
+---
+
+<section class="dat" id="dat" aria-labelledby="dat-ten">
+  <div class="dat-dau">
+    <h2 id="dat-ten">Đặt móc</h2>
+    <p><span data-can-js>Loại, màu, số bông bạn chọn ở trên đã nằm sẵn trong tin. </span>Gấp thì gọi <a href={`tel:${TIEM.sdt}`}>{soDt(TIEM.sdt)}</a>.</p>
+  </div>
+
+  <form novalidate data-dat data-can-js aria-label="Đặt móc">
+    <div class="don" data-don>
+      <canvas data-don-hinh width="150" height="150" aria-hidden="true"></canvas>
+      <div>
+        <p class="don-ta"><b data-don-ta>Bó 5 bông cúc</b> <b class="don-gia" data-don-gia>{tien(tinh(don).gia)}</b></p>
+        <ul data-don-len></ul>
+        <p class="don-doi"><a href="#moc">Đổi bông, đổi len</a> <a href="#bo">Đổi cách bó</a></p>
+      </div>
+    </div>
+    <p class="dong rong">
+      <label for="d-can">Tặng ngày nào</label>
+      <input id="d-can" name="can" type="date" autocomplete="off" aria-describedby="l-can" />
+      <span class="loi" id="l-can" data-loi-cua="can"></span>
+      <span class="bao" data-bao-kip aria-live="polite"></span>
+    </p>
+    <p class="dong rong">
+      <label for="d-the">Chữ trên thẻ <span>(không ghi thì bỏ trống)</span></label>
+      <textarea id="d-the" name="the" rows="2" maxlength="120" autocomplete="off" placeholder="Tốt nghiệp vui nha, bông này khỏi tưới"></textarea>
+    </p>
+    <label class="kin rong"><input type="checkbox" name="kin" autocomplete="off" /><span><b>Gói kín, đừng ghi tên tiệm ngoài hộp</b> <small>Shipper chỉ nói “có đồ gửi”, người nhận mở ra mới biết.</small></span></label>
+    <p class="dong">
+      <label for="d-ten">Tên bạn</label>
+      <input id="d-ten" name="ten" autocomplete="name" maxlength="50" aria-describedby="l-ten" />
+      <span class="loi" id="l-ten" data-loi-cua="ten"></span>
+    </p>
+    <p class="dong">
+      <label for="d-dt">Số điện thoại</label>
+      <input id="d-dt" name="dt" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" aria-describedby="l-dt" />
+      <span class="loi" id="l-dt" data-loi-cua="dt"></span>
+    </p>
+    <button class="nut" type="submit">Nhắn Zalo cho tiệm</button>
+  </form>
+  <noscript><p class="tat">Phần soạn tin cần JavaScript. Bạn gọi <a href={`tel:${TIEM.sdt}`}>{soDt(TIEM.sdt)}</a> giúp, tiệm ghi đơn qua điện thoại.</p></noscript>
+
+  <div class="ben-phai" data-can-js>
+    <div class="hop" data-hop aria-hidden="true">
+      <svg viewBox="0 0 420 270">
+        <ellipse cx="205" cy="246" rx="180" ry="16" fill="#261b52" opacity=".16" />
+        <path fill="#c98d52" d="M52 92 208 122v128L52 212z" /><path fill="#b27640" d="M208 122 356 88v120L208 250z" />
+        <path fill="#dca569" d="m52 92 146-30 158 26-148 34z" /><path fill="#efc088" d="m110 104 146-31 16 2.5-146 31z" opacity=".75" />
+        <path fill="#efc088" d="m110 104 16 3.5v26l-16-3.5z" opacity=".75" />
+        <path d="M52 92 208 122 356 88M208 122v128" fill="none" stroke="#8d5a2c" stroke-width="1.5" opacity=".6" />
+        <g fill="none" stroke-linecap="round"><path class="hop-soi-bong" d="M52 150 208 184 356 146M136 75l148 28v132" /><path class="hop-soi" d="M52 150 208 184 356 146M136 75l148 28v132" /><path class="hop-xoan" d="M52 150 208 184 356 146M136 75l148 28v132" /></g>
+        <g class="hop-hieu"><path fill="#fff" d="m74 124 104 21v32L74 154z" /><text transform="matrix(1 .2 0 1 84 148)">Len Lén</text></g>
+        <g class="hop-kin"><path fill="none" stroke="#7a4c22" stroke-width="2" stroke-dasharray="5 5" d="m74 124 104 21v32L74 154z" opacity=".55" /></g>
+      </svg>
+      <p class="the" data-the-xem><span>Tốt nghiệp vui nha, bông này khỏi tưới</span></p>
+      <p class="hop-loi" data-hop-loi>Hộp có dán tên tiệm.</p>
+    </div>
+    <div class="may">
+      <p class="may-ten"><b>Tiệm {TIEM.ten}</b><span>Tin nhắn của bạn</span></p>
+      <div class="bong-chat" data-tin>{tinNhan(don).map((d) => <p>{d}</p>)}</div>
+      <div class="ket" tabindex="-1" data-ket-dat hidden>
+        <p><b>Tin chưa gửi đi đâu cả.</b> Đây là bản mẫu. Ở trang thật, bấm nút đó thì Zalo mở ra, có sẵn y tin này, khách chỉ việc bấm gửi.</p>
+        <p><button type="button" class="nut-phu" data-chep>Chép tin nhắn</button> <span role="status" data-chep-loi></span></p>
+      </div>
+    </div>
+  </div>
+</section>
+<a class="theo" href="#dat" data-theo hidden><span><b data-theo-gia>205.000đ</b> <span data-theo-ta>Bó 5 bông cúc</span></span><span class="theo-nut">Đặt móc</span></a>

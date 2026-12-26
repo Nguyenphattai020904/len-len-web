@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#ffcb30}canvas{display:block}</style><canvas id="c"></canvas>
+<script type="module">
+import * as M from "../src/len/mon.mjs";
+import { taoTho, xoay, mauLen } from "../src/len/tho.js";
+const c = document.getElementById("c"), W = c.width = innerWidth, H = c.height = innerHeight;
+const tho = taoTho(); tho.co(W,H);
+const ve=(g,x,y,tl,mau,nhin=xoay())=>tho.ve(tho.nap(g),{nhin,tl,x,y,mau:[0,1,2,3].map(i=>mauLen(mau[i]??mau[0]))});
+ve(M.chuHieu(),40,190,60,["#e5487d"]);
+ve(M.chuHieu(),620,80,20,["#241a4d"]);
+["#f8f5ee","#f7a50c","#cf2434","#7b4fc4","#25222e","#4a9a48"].forEach((m,i)=>ve(M.cuonLen(),620+i*80,150,12,[m]));
+ve(M.cuonLen(),1150,130,30,["#e5487d"]);
+ve(M.vienVoSo(5),40,300,24,["#7b4fc4","#c3a5ec"]);
+ve(M.vienVoSo(5),820,300,14,["#241a4d"]);
+ve(M.dayBinh(40),40,420,20,["#e5487d"]);
+ve(M.khungBinh(6,3),130,560,18,["#241a4d"]);
+ve(M.mieng(8,5),280,650,24,["#a9d3f0"]);
+ve(M.oVuong(),600,560,24,["#e5487d"]);
+ve(M.oVuong(),760,560,10,["#e5487d"]);
+ve(M.chau(),900,660,24,["#f8f5ee","#e5487d"],xoay(.28));
+ve(M.no(),1150,520,24,["#cf2434"]);
+c.getContext("2d").drawImage(tho.canvas,0,0); window.xong=1;
+</script>

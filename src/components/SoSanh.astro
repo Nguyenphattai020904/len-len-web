@@ -1,0 +1,52 @@
+---
+// So với hoa tươi, nói cả hai bên. Bên dưới là nhãn giữ bông, khâu như nhãn giặt trong áo.
+import cuc from "../anh/loai-cuc.webp";
+const SO = [
+  ["Để được", "Nhiều năm, nếu tránh nắng", "Chừng 4 tới 7 ngày trong bình"],
+  ["Mùi", "Không thơm", "Thơm thiệt, cái này len chịu thua"],
+  ["Lấy liền", "Không, phải đặt trước vài bữa", "Được, ra tiệm là có"],
+  ["Màu", "Chọn từng phần, cúc xanh dương cũng móc", "Mùa nào bông nấy"],
+  ["Công chăm", "Bám bụi, mỗi tháng phủi một lần", "Thay nước, cắt gốc mỗi ngày"],
+  ["Hợp", "Tốt nghiệp, quà để bàn học, gửi đi xa", "Cần gấp trong ngày, người nhận mê mùi bông"],
+];
+const NHAN = [
+  ["M4 12h40l-5 26H9zM4 12q5 5 10 0t10 0 10 0 10 0M17 33v-9q0-2 2-2t2 2v-3q0-2 2-2t2 2v-1q0-2 2-2t2 2v2q0-2 2-2t2 2v9", "Dơ thì chấm chứ đừng ngâm", "Khăn ẩm với chút dầu gội, chấm từng chỗ. Cọng có kẽm bên trong, ngâm lâu là sét."],
+  ["M6 6h36v36H6zM12 12l24 24M12 36l24-24", "Đừng bỏ máy giặt, máy sấy", "Vô máy là cánh xoắn lại, vuốt không ra dáng cũ."],
+  ["M6 6h36v36H6zM12 24h24M10 14 18 6M10 21 25 6", "Ướt thì phơi trong mát", "Thấm khăn cho ráo, để chỗ có gió. Khô rồi lấy tay vuốt cánh cho thẳng."],
+  ["M10 38q12-3 17-15l6-14 6 3-6 14Q28 40 14 42zM6 10h10M4 18h12M6 26h8", "Phủi bụi bằng gió mát", "Máy sấy tóc để nấc không nóng, thổi từ sau tới. Kẽ nhỏ thì quét bằng cọ mềm."],
+  ["M24 15a9 9 0 1 0 0 18 9 9 0 0 0 0-18M24 4v5M24 39v5M4 24h5M39 24h5M10 10l3.5 3.5M34.5 34.5 38 38M38 10l-3.5 3.5M13.5 34.5 10 38M5 43 43 5", "Để xa cửa sổ nắng", "Nắng rọi hoài thì len phai. Màu đậm thấy phai rõ hơn màu nhạt."],
+];
+---
+
+<section class="so" id="giu" aria-labelledby="so-ten">
+  <h2 id="so-ten">Bông len với bông tươi, mỗi thứ một nết</h2>
+  <table class="so-bang">
+    <thead>
+      <tr>
+        <td></td>
+        <th scope="col"><img src={cuc.src} width="92" height="92" alt="" loading="lazy" />Bông len</th>
+        <th scope="col">
+          <svg viewBox="0 0 92 92" width="92" height="92" aria-hidden="true">
+            <path d="M46 40q3 26-2 50" fill="none" stroke="#5f9a4b" stroke-width="3.5" stroke-linecap="round" />
+            <path d="M45 70q14-14 27-10-8 15-27 14z" fill="#79b45d" /><path d="M45 74q12-10 27-14" fill="none" stroke="#5f9a4b" />
+            <g transform="translate(46 34)">
+              {Array.from({ length: 17 }, (_, i) => <path d="M0-6C-6-14-6.5-25-2.5-31q1.5-1.5 2.5 0 1-1.5 2.5 0C6.5-25 6-14 0-6z" transform={`rotate(${(i * 360) / 17}) scale(1 ${i % 3 ? 1 : 0.93})`} fill={i % 2 ? "#ffffff" : "#f0eef9"} stroke="#b9b3d6" stroke-width=".7" />)}
+              <circle r="9" fill="#e79a00" /><circle r="7" cy="-1" fill="#ffc52e" />
+              {Array.from({ length: 26 }, (_, i) => { const r = 1.55 * Math.sqrt(i + 0.4), a = i * 2.4; return <circle cx={(r * Math.cos(a)).toFixed(1)} cy={(r * Math.sin(a) - 0.6).toFixed(1)} r=".8" fill="#c97a00" />; })}
+            </g>
+          </svg>
+          Bông tươi
+        </th>
+      </tr>
+    </thead>
+    <tbody>{SO.map(([ten, a, b]) => <tr><th scope="row">{ten}</th><td>{a}</td><td>{b}</td></tr>)}</tbody>
+  </table>
+
+  <div class="nhan-giat">
+    <h3>Nhãn giữ bông</h3>
+    <ul>
+      {NHAN.map(([d, ten, loi]) => <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d={d} /></svg><div><b>{ten}</b><p>{loi}</p></div></li>)}
+    </ul>
+  </div>
+</section>
+<div class="vien vien-vang vien-so" aria-hidden="true"></div>

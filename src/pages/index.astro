@@ -1,0 +1,27 @@
+---
+import hieu from "../anh/chu-hieu.webp?url";
+import BoVaMon from "../components/BoVaMon.astro";
+import Dat from "../components/Dat.astro";
+import Kip from "../components/Kip.astro";
+import MocThu from "../components/MocThu.astro";
+import SoSanh from "../components/SoSanh.astro";
+import Base from "../layouts/Base.astro";
+import { TIEM } from "../tiem.mjs";
+import { soDt } from "../tinh.mjs";
+---
+
+<Base title="Len Lén, hoa len móc tay ở Mỏ Cày, Bến Tre" description="Một bông từ 25.000đ, đổi màu từng phần. Kéo thử coi bông được móc từng mũi ra sao, chọn ngày tặng là biết có kịp không.">
+  <header class="dau">
+    <a class="hieu" href="/"><img src={hieu} width="230" height="90" alt="Len Lén" /></a>
+    <nav aria-label="Trong trang"><a href="#kip">Có kịp không</a><a href="#bo">Bó và giá</a><a href="#giu">Giữ bông</a><a href="#dat">Đặt</a></nav>
+    <a class="dau-goi" href={`tel:${TIEM.sdt}`}>{soDt(TIEM.sdt)}</a>
+  </header>
+  <main>
+    <MocThu />
+    <Kip />
+    <BoVaMon />
+    <SoSanh />
+    <Dat />
+  </main>
+  <script src="../scripts/trang.js"></script>
+</Base>
