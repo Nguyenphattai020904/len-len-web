@@ -11,7 +11,7 @@ Kéo tới đâu bông len móc tới đó, từng mũi một. Chọn bó thì r
 - **Bản mẫu:** thương hiệu, giá và thông tin cửa hàng là giả định, không bán hàng thật
 - **Bản quyền:** mã để xem và tham khảo. Muốn dùng lại thì hỏi tôi trước. Phông, ảnh, mẫu 3D của người khác theo giấy phép riêng của họ
 
-Lệnh nào có đường dẫn `D:/TAI/...` thì dùng công cụ trên máy của tôi, không nằm trong kho này. Chạy và build web thì không cần tới.
+**Dùng agent (Claude Code, Codex…) để sửa web này:** mở thư mục này rồi giao việc. Claude Code tự đọc `CLAUDE.md`; agent khác thì bảo nó "đọc README.md và AGENTS.md rồi làm".
 
 ---
 
@@ -24,10 +24,17 @@ npm ci
 npm run dev        # xem ở localhost:4321
 npm run build      # ra dist/
 npm run kiem       # bài thử riêng, chạy sau khi build, chừng nửa phút
-node D:/TAI/landing-chung/kiem.mjs len-len-web   # bộ kiểm chung cho các trang mẫu
+node kiem/chung.mjs   # bộ kiểm chung cho các trang mẫu
 ```
 
-Bài thử mượn `playwright-core` ở `D:/TAI/de-web/mau-3d` và Chrome cài sẵn trong máy.
+Cần Google Chrome cài sẵn trên máy. `npm run kiem` chạy hết các bài kiểm.
+
+## Thiết kế theo ý nào
+
+- **Khách của trang:** học sinh, sinh viên, người đi làm trẻ mua quà bất ngờ. Họ không biết móc tay lâu cỡ nào và có kịp ngày tặng không.
+- **Điểm nhấn:** bông hiện ra từng mũi một, kéo tới lui được, sơ đồ móc bên cạnh sáng theo; chọn ngày cần thì biết có kịp không.
+- **Nhìn:** nền vàng ruột bắp chín, chữ tím than, còn lại là màu của len. Mọi thứ thấy ra sợi. Chữ Grandstander và Baloo 2.
+- **Giữ nguyên khi sửa:** hình bông và sơ đồ đọc chung một danh sách mũi. Ký hiệu móc phải đúng nghĩa. Vui nhưng không trẻ con.
 
 ## Khách thật thì sửa ở đâu
 

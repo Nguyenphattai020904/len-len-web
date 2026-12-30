@@ -2,8 +2,7 @@
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
-import { createRequire } from "node:module";
-const { chromium } = createRequire("D:/TAI/de-web/mau-3d/package.json")("playwright-core");
+import { chromium } from "playwright-core";
 const goc = path.resolve(import.meta.dirname, "..");
 const chi = process.argv[2] ?? "";
 const sv = http.createServer((q, s) => { const f = path.join(goc, q.url.split("?")[0]); fs.existsSync(f) ? s.writeHead(200, { "Content-Type": f.endsWith(".html") ? "text/html; charset=utf-8" : "text/javascript" }).end(fs.readFileSync(f)) : s.writeHead(404).end(); });
