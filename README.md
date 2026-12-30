@@ -1,6 +1,21 @@
-# Len Lén, tiệm hoa len móc tay (bản mẫu)
+# Len Lén, tiệm hoa len móc tay
 
-Trang mẫu của Nguyễn Phát Tài, để đưa chủ tiệm hoa len, đồ móc coi. Tiệm, địa chỉ, giá, số điện thoại đều là giả định. Tên miền dự kiến: hoalen.nguyenphattai.id.vn.
+**Xem demo: https://hoalen.nguyenphattai.id.vn**
+
+[![Len Lén, tiệm hoa len móc tay](public/chia-se.jpg)](https://hoalen.nguyenphattai.id.vn)
+
+Kéo tới đâu bông len móc tới đó, từng mũi một. Chọn bó thì ra giá và ngày xong.
+
+- **Công nghệ:** Astro, CSS thuần, JavaScript, WebGL2, Cloudflare Workers
+- **Người làm:** Nguyễn Phát Tài, https://nguyenphattai.id.vn
+- **Bản mẫu:** thương hiệu, giá và thông tin cửa hàng là giả định, không bán hàng thật
+- **Bản quyền:** mã để xem và tham khảo. Muốn dùng lại thì hỏi tôi trước. Phông, ảnh, mẫu 3D của người khác theo giấy phép riêng của họ
+
+Lệnh nào có đường dẫn `D:/TAI/...` thì dùng công cụ trên máy của tôi, không nằm trong kho này. Chạy và build web thì không cần tới.
+
+---
+
+Trang mẫu của Nguyễn Phát Tài, để đưa chủ tiệm hoa len, đồ móc coi. Tiệm, địa chỉ, giá, số điện thoại đều là giả định.
 
 ## Chạy
 
